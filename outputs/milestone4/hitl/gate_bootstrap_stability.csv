@@ -1,0 +1,7 @@
+seed,strategy,original_decision,bootstrap_accept_rate,n_bootstrap
+6450,uncertainty,accepted,0.46,50
+6450,random,accepted,1.0,50
+1,uncertainty,rejected,0.0,50
+1,random,accepted,1.0,50
+2026,uncertainty,rejected,0.4,50
+2026,random,accepted,1.0,50
