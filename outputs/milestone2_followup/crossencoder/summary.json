@@ -1,0 +1,59 @@
+{
+  "note": "Follow-up to Milestone 2 feedback, kept separate from Milestone 4 deliverables. Trained on the full train set (fair head-to-head vs. the fully-trained bi-encoder v1), superseding an earlier 6000-pair-subsample run.",
+  "train_n_used": 21907,
+  "epochs": 3,
+  "layer_replacement_experiment": "not attempted -- scoped out given the Milestone 4 deadline, logged honestly rather than silently skipped",
+  "biencoder_v1_reference_test": {
+    "model": "minilm_finetuned",
+    "split": "test",
+    "edition": "all",
+    "threshold": 0.7244,
+    "precision": 0.9155555555555556,
+    "recall": 0.896431679721497,
+    "f1": 0.9058927000879508,
+    "accuracy": 0.9129019129019128,
+    "roc_auc": 0.9709333737886688,
+    "pr_auc": 0.9658139060055408,
+    "n_pairs": 2457
+  },
+  "crossencoder_runs": [
+    {
+      "tag": "full",
+      "minutes": 117.96,
+      "best_epoch": 3,
+      "base_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "n_layers": 12,
+      "hidden_size": 384,
+      "total_params": 117654145,
+      "trainable_params": 117654145,
+      "trainable_share": 1.0,
+      "precision": 0.9063336306868867,
+      "recall": 0.8842471714534378,
+      "f1": 0.8951541850220265,
+      "accuracy": 0.9031339031339032,
+      "roc_auc": 0.9605906478975204,
+      "pr_auc": 0.9611838568120482,
+      "ece": 0.07656662994794819,
+      "threshold": 0.1410362273454666
+    },
+    {
+      "tag": "last2",
+      "minutes": 74.94,
+      "best_epoch": 3,
+      "base_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "n_layers": 12,
+      "hidden_size": 384,
+      "total_params": 117654145,
+      "trainable_params": 3697153,
+      "trainable_share": 0.0314,
+      "precision": 0.7795454545454545,
+      "recall": 0.8955613577023499,
+      "f1": 0.8335358444714459,
+      "accuracy": 0.8327228327228328,
+      "roc_auc": 0.9206563079715642,
+      "pr_auc": 0.9155423460002289,
+      "ece": 0.0367805791543444,
+      "threshold": 0.27344802021980286
+    }
+  ]
+}

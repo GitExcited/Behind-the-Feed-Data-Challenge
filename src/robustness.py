@@ -114,7 +114,9 @@ class BiEncoder:
         self.name = name
         self.model = SentenceTransformer(str(path), device=DEVICE, cache_folder=str(MODELS))
         self.model.max_seq_length = CFG["max_seq_length"]
+        print(f"Loaded {self.name} bi-encoder from {path}, max_seq_length={self.model.max_seq_length}")
         self.model.eval()
+
 
     def embed(self, texts, batch_size=64):
         return self.model.encode(list(texts), batch_size=batch_size, normalize_embeddings=True,
